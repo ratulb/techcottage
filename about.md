@@ -26,6 +26,13 @@ A collection of notes, experiments, and deep dives into **Mojo**, **Rust**, **Ku
 - [MNIST Datasets](https://ratulb.github.io/mnist_datasets/)
 - [Pure CIFAR-10](https://ratulb.github.io/pure_cifar_10/)
 
+### Mojo Systems & Data Stack
+- [mxtree](https://github.com/ratulb/mxtree) — Strict XML, typed JSON, and canonical XML for Mojo: bounded parsing, aliasing handles, byte-stable output.
+- [mxlang](https://github.com/ratulb/mxlang) — Resumable workflow interpreter in Mojo: XML programs with explicit effects, snapshots, and bounded execution.
+- [mxpersist](https://github.com/ratulb/mxpersist) — Persistence contracts for the mx stack: document schemas, instance validation, migration planning, catalog metadata, store traits, and faults.
+- [mxdb-pg](https://github.com/ratulb/mxdb-pg) — PostgreSQL driver for the mx stack: wire protocol, SCRAM authentication, typed rows, pooling, document/durable/lease stores, DDL generation, and schema boot.
+- [mx-http](https://github.com/ratulb/mx-http) — HTTP and Unix-domain-socket transport for the mx stack: client/server, composite routing, node table, and a cross-thread driver runtime.
+
 ### Kubernetes & Infrastructure
 - [k8s-easy-install](https://github.com/ratulb/k8s-easy-install) — One-script Kubernetes cluster setup via SSH menu (haproxy/nginx/envoy). No Ansible, no manual per-machine login.
 - [k8s-chaos-harness](https://github.com/ratulb/k8s-chaos-harness) — Benchmark for testing whether an LLM can diagnose and repair real etcd failures on live Kubernetes clusters.
@@ -34,6 +41,7 @@ A collection of notes, experiments, and deep dives into **Mojo**, **Rust**, **Ku
 
 ### Writing
 - [Tokens to Transformers in Mojo](https://ratulb.github.io/tokens-to-transformers/) — Build a GPT-2 from scratch in Mojo, from bytes to training loop. Chapter 1 is ready.
+- [Tokens to Agents](https://ratulb.github.io/tokens-to-agents/) ([source](https://github.com/ratulb/tokens-to-agents)) — An evolving guide to modern AI systems, from tokens to agents.
 - [Rust Programming](https://ratulb.github.io/rust_programming) — Programming problems in rust
 - [Arrows](https://crates.io/crates/arrows) — A distributed Rust actor framework
 
