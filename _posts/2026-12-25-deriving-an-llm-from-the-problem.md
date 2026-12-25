@@ -33,29 +33,14 @@ behind the familiar autoregressive language model.
 We will build a deliberately tiny model along the way. Its dimensions
 will stay fixed so that the arithmetic remains visible:
 
-  ------------------------------------------------------------------------
-  Quantity                                 Toy value Meaning
-  --------------------- ---------------------------- ---------------------
-  Vocabulary size                                100 The model knows 100
-                                                     possible tokens
-
-  Model dimension                                  4 Each token is
-                                                     represented by 4
-                                                     numbers
-
-  Maximum context                                 10 The model can look
-  length                                             back at up to 10
-                                                     positions
-
-  Number of attention                              2 Each head works with
-  heads                                              2 dimensions
-
-  Feed-forward                                    16 The internal
-  dimension                                          expansion size
-
-  Number of Transformer                            3 We stack three blocks
-  blocks                                             
-  ------------------------------------------------------------------------
+| Quantity | Toy value | Meaning |
+| --- | --- | --- |
+| Vocabulary size | 100 | The model knows 100 possible tokens |
+| Model dimension | 4 | Each token is represented by 4 numbers |
+| Maximum context length | 10 | The model can look back at up to 10 positions |
+| Number of attention heads | 2 | Each head works with 2 dimensions |
+| Feed-forward dimension | 16 | The internal expansion size |
+| Number of Transformer blocks | 3 | We stack three blocks |
 
 For simplicity, we will pretend that each token is a whole word. Real
 language models usually work with subword tokens; we will get to that
@@ -347,19 +332,11 @@ representations for them.
 Attention solves this by transforming each input vector into three
 vectors. Each transformation has its own learned weight matrix.
 
-  -----------------------------------------------------------------------
-  Name                    Produced by             Intuition
-  ----------------------- ----------------------- -----------------------
-  **Query (Q)**           `X × W_q`               What is this position
-                                                  looking for?
-
-  **Key (K)**             `X × W_k`               What does this position
-                                                  offer for matching?
-
-  **Value (V)**           `X × W_v`               What information does
-                                                  this position
-                                                  contribute?
-  -----------------------------------------------------------------------
+| Name | Produced by | Intuition |
+| --- | --- | --- |
+| **Query (Q)** | `X × W_q` | What is this position looking for? |
+| **Key (K)** | `X × W_k` | What does this position offer for matching? |
+| **Value (V)** | `X × W_v` | What information does this position contribute? |
 
 Think of a search system. A query is compared with the keys of available
 items. Once relevant items are identified, their values are combined.
@@ -959,32 +936,16 @@ We can count its parameters under a few explicit assumptions:
     (weight tying);
 -   the position embedding table is separate.
 
-  -----------------------------------------------------------------------
-  Component                                               Parameter count
-  ------------------------------ ----------------------------------------
-  Token embedding table: 100 × 4                                      400
-
-  Position embedding table: 10 ×                                       40
-  4                              
-
-  Per-block attention                                                  64
-  projections: Q, K, V (4 × 4    
-  each) and output (4 × 4)       
-
-  Per-block feed-forward: (4 ×                                        128
-  16) + (16 × 4)                 
-
-  Per-block layer norms: 2 ×                                           16
-  (scale 4 + shift 4)            
-
-  Three blocks: 3 × (64 + 128 +                                       624
-  16)                            
-
-  Final layer norm: scale 4 +                                           8
-  shift 4                        
-
-  **Total**                                                     **1,072**
-  -----------------------------------------------------------------------
+| Component | Parameter count |
+| --- | ---: |
+| Token embedding table: 100 × 4 | 400 |
+| Position embedding table: 10 × 4 | 40 |
+| Per-block attention projections: Q, K, V (4 × 4 each) and output (4 × 4) | 64 |
+| Per-block feed-forward: (4 × 16) + (16 × 4) | 128 |
+| Per-block layer norms: 2 × (scale 4 + shift 4) | 16 |
+| Three blocks: 3 × (64 + 128 + 16) | 624 |
+| Final layer norm: scale 4 + shift 4 | 8 |
+| **Total** | **1,072** |
 
 Why are the combined Q, K, and V projections each **4 × 4** here, rather
 than 4 × 2? Because we have two heads, each of dimension two. Their
@@ -1009,45 +970,22 @@ prediction objective.
 We began with a blank in a sentence and arrived at a Transformer
 language model by addressing one difficulty at a time.
 
-  -----------------------------------------------------------------------
-  Difficulty                          Idea introduced
-  ----------------------------------- -----------------------------------
-  Computers need numerical input      Vectors
-
-  A fixed dictionary cannot cover     Tokenization
-  every word                          
-
-  Token vectors need to be learned    Embedding table
-
-  The same tokens in different orders Position information
-  mean different things               
-
-  Every token should not contribute   Attention-weighted sums
-  equally                             
-
-  Matching and information-passing    Query, key, and value
-  are different jobs                  
-
-  Raw scores are not probabilities    Softmax
-
-  A token must not see future tokens  Causal masking
-
-  Scores can become too large         Scaling by `√d_k`
-
-  One attention pattern is not enough Multiple heads and output
-                                      projection
-
-  Gathering information is not enough Feed-forward network
-
-  Deep stacks are difficult to train  Residual connections and layer
-                                      normalization
-
-  A vector is not yet a vocabulary    Output projection and softmax
-  prediction                          
-
-  Random parameters do not know       Next-token training and
-  language                            cross-entropy loss
-  -----------------------------------------------------------------------
+| Difficulty | Idea introduced |
+| --- | --- |
+| Computers need numerical input | Vectors |
+| A fixed dictionary cannot cover every word | Tokenization |
+| Token vectors need to be learned | Embedding table |
+| The same tokens in different orders mean different things | Position information |
+| Every token should not contribute equally | Attention-weighted sums |
+| Matching and information-passing are different jobs | Query, key, and value |
+| Raw scores are not probabilities | Softmax |
+| A token must not see future tokens | Causal masking |
+| Scores can become too large | Scaling by `√d_k` |
+| One attention pattern is not enough | Multiple heads and output projection |
+| Gathering information is not enough | Feed-forward network |
+| Deep stacks are difficult to train | Residual connections and layer normalization |
+| A vector is not yet a vocabulary prediction | Output projection and softmax |
+| Random parameters do not know language | Next-token training and cross-entropy loss |
 
 The Transformer was not introduced as a mysterious collection of
 components. Each part answered a problem that appeared as we tried to
