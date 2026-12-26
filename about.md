@@ -42,6 +42,7 @@ A collection of notes, experiments, and deep dives into **Mojo**, **Rust**, **Ku
 ### Writing
 - [Tokens to Transformers in Mojo](https://ratulb.github.io/tokens-to-transformers/) — Build a GPT-2 from scratch in Mojo, from bytes to training loop. Chapter 1 is ready.
 - [Tokens to Agents](https://ratulb.github.io/tokens-to-agents/) ([source](https://github.com/ratulb/tokens-to-agents)) — An evolving guide to modern AI systems, from tokens to agents.
+- [Agents on a Leash](https://ratulb.github.io/agents-on-a-leash/) ([source](https://github.com/ratulb/agents-on-a-leash)) — A practical book on designing agentic systems: what to build, what to forbid, and how to prove it works.
 - [Rust Programming](https://ratulb.github.io/rust_programming) — Programming problems in rust
 - [Arrows](https://crates.io/crates/arrows) — A distributed Rust actor framework
 
